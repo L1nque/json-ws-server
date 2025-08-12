@@ -1,0 +1,55 @@
+{
+  "name": "json-ws-server",
+  "version": "0.1.0",
+  "description": "A tiny websocket server for quick mock APIs",
+  "main": "dist/index.js",
+  "bin": {
+    "json-ws-server": "dist/bin/cli.js"
+  },
+  "files": [
+    "dist/**/*"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/bin/cli.js start",
+    "dev": "ts-node src/bin/cli.ts start",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/L1nque/json-ws-server.git"
+  },
+  "keywords": [
+    "json",
+    "mock",
+    "server",
+    "ws",
+    "websocket",
+    "socket.io",
+    "testing"
+  ],
+  "author": "l1nque",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/L1nque/json-ws-server/issues"
+  },
+  "homepage": "https://github.com/L1nque/json-ws-server#readme",
+  "dependencies": {
+    "socket.io": "^4.8.1",
+    "yargs": "^18.0.0"
+  },
+  "devDependencies": {
+    "@types/jest": "^30.0.0",
+    "@types/node": "^24.2.1",
+    "@types/socket.io": "^3.0.1",
+    "@types/socket.io-client": "^1.4.36",
+    "@types/yargs": "^17.0.33",
+    "jest": "^30.0.5",
+    "socket.io-client": "^4.8.1",
+    "ts-jest": "^29.4.1",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.2"
+  }
+}
