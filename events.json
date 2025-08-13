@@ -1,0 +1,54 @@
+{
+    "config": {
+        "port": 4000,
+        "log": true,
+        "broadcastDefault": false
+    },
+    "events": [
+        {
+            "name": "welcome",
+            "trigger": "onConnect",
+            "payload": {
+                "event": "welcome",
+                "message": "Welcome to mock-ws-server",
+                "time": "{{now}}"
+            }
+        },
+        {
+            "name": "ping",
+            "trigger": "interval",
+            "intervalMs": 5000,
+            "payload": {
+                "event": "ping",
+                "timestamp": "{{now}}"
+            }
+        },
+        {
+            "name": "getUser",
+            "trigger": "onMessage",
+            "match": {
+                "event": "getUser"
+            },
+            "payload": {
+                "id": "{{params.id}}",
+                "name": "John Doe",
+                "email": "john@example.com"
+            },
+            "reply": true
+        },
+        {
+            "name": "chatMessage",
+            "trigger": "onMessage",
+            "match": {
+                "event": "chatMessage"
+            },
+            "payload": {
+                "event": "chatMessage",
+                "from": "{{params.username}}",
+                "message": "{{params.message}}",
+                "time": "{{now}}"
+            },
+            "broadcast": true
+        }
+    ]
+}
