@@ -1,5 +1,3 @@
-// src/placeholders/now.test.ts
-
 import { now } from './now';
 
 describe('now placeholder', () => {

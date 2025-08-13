@@ -4,6 +4,7 @@ A mock WebSocket server inspired by **json-server** that makes it easy to simula
 
 
 ## 🚀 Quick Start
+Please note this is a placeholder, the package has not been published yet.
 
 ```bash
 # Install globally
@@ -198,8 +199,12 @@ Access message parameters using `{{params.key}}`:
 ```
 
 ## 📖 Examples
-Complete `events.json`
-```json
+<details>
+  <summary>
+    Click to expand complete `events.json` example.
+  </summary>
+
+  ```json
 {
   "config": {
     "port": 4000,
@@ -257,6 +262,7 @@ Complete `events.json`
   ]
 }
 ```
+</details>
 
 ### Client-side usage example
 ```javascript
