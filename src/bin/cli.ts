@@ -17,6 +17,12 @@ yargs(hideBin(process.argv))
         describe: "Path to JSON config file",
         type: "string",
         default: "events.json",
+      })
+      .option("watch", {
+        alias: "w",
+        describe: "Watch config file for changes and restart server",
+        type: "boolean",
+        default: false,
       });
     },
     (argv) => {
@@ -24,7 +30,7 @@ yargs(hideBin(process.argv))
 
       try {
         const { config, events } = loadConfig(argv.config as string);
-        createServer(config, events);
+        createServer(config, events, argv.config as string, argv.watch as boolean);
       } catch (err) {
         logger.error("Error loading config:", err);
         process.exit(1);

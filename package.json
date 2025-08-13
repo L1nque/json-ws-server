@@ -12,7 +12,7 @@
   "scripts": {
     "build": "tsc",
     "start": "node dist/bin/cli.js start",
-    "dev": "ts-node src/bin/cli.ts start",
+    "dev": "tsx watch src/bin/cli.ts start",
     "test": "jest",
     "test:watch": "jest --watch",
     "test:coverage": "jest --coverage"
@@ -47,9 +47,11 @@
     "@types/socket.io-client": "^1.4.36",
     "@types/yargs": "^17.0.33",
     "jest": "^30.0.5",
+    "jest-mock-extended": "^4.0.0",
     "socket.io-client": "^4.8.1",
     "ts-jest": "^29.4.1",
     "ts-node": "^10.9.2",
+    "tsx": "^4.20.4",
     "typescript": "^5.9.2"
   }
 }
