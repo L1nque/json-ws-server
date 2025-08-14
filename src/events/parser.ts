@@ -1,32 +1,62 @@
-import { placeholders } from "../placeholders";
+import { faker } from '@faker-js/faker';
 
 /**
  * Replaces placeholders in a template string with actual values.
  *
  * Supported placeholders:
- * - `{{params.x}}`: replaced by corresponding value from the `params` object.
- * - Registered global placeholders like `{{now}}`, replaced by functions from the `placeholders` map.
+ * - `{{params.x}}`: Replaced by the corresponding value from the `params` object.
+ * - `{{faker.x.y}}`: Replaced by invoking the corresponding faker.js function.
+ *   e.g., `{{faker.internet.email}}` becomes a random email.
  *
  * @param {string} template - The string template containing placeholders.
  * @param {Record<string, any>} params - Object providing values for `{{params.x}}` placeholders.
  * @returns {string} The template string with all placeholders replaced.
  */
 export function applyPlaceholders(template: string, params: Record<string, any>): string {
-  let result = template;
+  return template.replace(/\{\{(.+?)\}\}/g, (match, key: string) => {
+    const trimmedKey = key.trim();
 
-  // Replace {{params.x}} placeholders with values from params object
-  result = result.replace(/\{\{params\.(.+?)\}\}/g, (_, key) => {
-    return params[key] ?? "";
+    // Handle {{params.x}}
+    if (trimmedKey.startsWith('params.')) {
+      const paramKey = trimmedKey.substring('params.'.length);
+      return String(params[paramKey] ?? '');
+    }
+
+    // Handle {{faker.x.y}}
+    if (trimmedKey.startsWith('faker.')) {
+      const fakerPath = trimmedKey.substring('faker.'.length);
+      const pathParts = fakerPath.split('.');
+
+      try {
+        let current: unknown = faker;
+
+        for (const part of pathParts) {
+          if (typeof current !== 'object' || current === null) {
+            current = undefined;
+            break;
+          }
+
+          current = (current as Record<string, unknown>)[part];
+        }
+
+        const func = current;
+
+        if (typeof func === 'function') {
+          return String(func());
+        }
+      } catch (error) {
+        console.error(`Error executing faker function for: {{${trimmedKey}}}`, error);
+        return '';
+      }
+      
+      console.warn(`Could not find a valid faker function for: {{${trimmedKey}}}`);
+      return '';
+    }
+
+    return match;
   });
-
-  // Replace registered placeholders like {{now}} using their functions
-  for (const [key, fn] of Object.entries(placeholders)) {
-    const pattern = new RegExp(`\\{\\{${key}\\}\\}`, "g");
-    result = result.replace(pattern, fn());
-  }
-
-  return result;
 }
+
 
 /**
  * Recursively processes a payload template, applying placeholder replacements

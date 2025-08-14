@@ -11,7 +11,7 @@
             "payload": {
                 "event": "welcome",
                 "message": "Welcome to mock-ws-server",
-                "time": "{{now}}"
+                "time": "{{faker.date.past}}"
             }
         },
         {
@@ -20,7 +20,7 @@
             "intervalMs": 5000,
             "payload": {
                 "event": "ping",
-                "timestamp": "{{now}}"
+                "timestamp": "{{faker.date.recent}}"
             }
         },
         {
@@ -31,8 +31,8 @@
             },
             "payload": {
                 "id": "{{params.id}}",
-                "name": "John Doe",
-                "email": "john@example.com"
+                "name": "{{faker.person.fullName}}",
+                "email": "{{faker.internet.email}}"
             },
             "reply": true
         },
@@ -46,7 +46,7 @@
                 "event": "chatMessage",
                 "from": "{{params.username}}",
                 "message": "{{params.message}}",
-                "time": "{{now}}"
+                "time": "{{faker.date.past}}"
             },
             "broadcast": true
         }

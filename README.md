@@ -23,7 +23,7 @@ echo '{
       "payload": {
         "event": "welcome",
         "message": "Welcome!",
-        "time": "{{now}}"
+        "time": "{{faker.date.recent}}"
       }
     }
   ]
@@ -127,8 +127,8 @@ Triggered when a client connects to the WebSocket server.
   "payload": {
     "event": "welcome",
     "message": "Welcome to the server!",
-    "userId": "{{uuid}}",
-    "timestamp": "{{now}}"
+    "userId": "{{faker.string.uuid}}",
+    "timestamp": "{{faker.date.recent}}"
   }
 }
 ```
@@ -146,8 +146,8 @@ Triggered when a client sends a message that matches the criteria.
   "payload": {
     "event": "userResponse",
     "id": "{{params.id}}",
-    "name": "John Doe",
-    "email": "john@example.com"
+    "name": "{{faker.person.fullName}}",
+    "email": "{{faker.internet.email}}"
   },
   "reply": true
 }
@@ -163,24 +163,24 @@ Triggered at regular intervals to all connected clients.
   "intervalMs": 5000,
   "payload": {
     "event": "ping",
-    "timestamp": "{{now}}",
-    "serverTime": "{{now}}"
+    "timestamp": "{{faker.date.recent}}",
   }
 }
 ```
 
-## 📝 Placeholders
-Use placeholders in your payloads for dynamic content:
+## 📝 Dynamic payloads
+You can use {{...}} placeholder syntax within your payload templates to generate dynamic content. This allows you to insert data from incoming parameters or generate realistic, random data on the fly.
 
-### Built-in Placeholders
-| Placeholder | Description | Example
-| --- | --- | --- |
-| `{{now}}` | Current ISO timestamp | `"2024-01-15T10:30:00.000Z"` |
-| `{{uuid}}` | Random UUID | `"550e8400-e29b-41d4-a716-446655440000"` |
-| `{{coords}}` | Random coordinations | `{ lng: 41.022, lat: -42.000 }`
+There are two types of placeholders supported:
 
-### Parameter Placeholders
-Access message parameters using `{{params.key}}`:
+### 1. Parameter Placeholders: 
+
+`{{params.key}}`
+
+Use this syntax to access values from the trigger's parameters. This is the primary way to pass data from an incoming event into your payload.
+{{params.username}} will be replaced by the value of the username key in the parameters object.
+{{params.text}} will be replaced by the value of the text key.
+
 ```json
 {
   "name": "chatMessage",
@@ -192,7 +192,40 @@ Access message parameters using `{{params.key}}`:
     "event": "newMessage",
     "from": "{{params.username}}",
     "message": "{{params.text}}",
-    "time": "{{now}}"
+  },
+  "broadcast": true
+}
+```
+
+### 2.  Data Generation with Faker.js: 
+
+`{{faker.namespace.method}}`
+
+Leverage the powerful faker.js library to generate a vast range of realistic mock data directly in your payloads. This is incredibly useful for creating unique identifiers, timestamps, and rich content for testing or development.
+
+The syntax directly maps to the faker API.
+
+**Common Examples:**
+
+- `{{faker.string.uuid}}` → Generates a new UUID.
+- `{{faker.internet.email}}` → Generates a random email address.
+- `{{faker.person.fullName}}` → Generates a random full name.
+- `{{faker.date.recent}}` → Generates a recent ISO date string.
+- `{{faker.lorem.sentence}}` → Generates a random sentence.
+
+For a complete list of all available methods, please consult the official [Faker.js API Documentation](https://fakerjs.dev/api/).
+
+```json
+{
+  "name": "chatMessage",
+  "trigger": "onMessage",
+  "match": {
+    "event": "sendMessage"
+  },
+  "payload": {
+    "event": "newMessage",
+    "from": "{{faker.internet.username}}",
+    "message": "{{faker.lorem.sentence}}",
   },
   "broadcast": true
 }
@@ -218,8 +251,8 @@ Access message parameters using `{{params.key}}`:
       "payload": {
         "event": "welcome",
         "message": "Welcome to mock-ws-server",
-        "time": "{{now}}",
-        "userId": "{{uuid}}"
+        "time": "{{faker.date.recent}}",
+        "userId": "{{faker.string.uuid}}"
       }
     },
     {
@@ -228,7 +261,7 @@ Access message parameters using `{{params.key}}`:
       "intervalMs": 5000,
       "payload": {
         "event": "ping",
-        "timestamp": "{{now}}"
+        "timestamp": "{{faker.date.recent}}"
       }
     },
     {
@@ -240,8 +273,8 @@ Access message parameters using `{{params.key}}`:
       "payload": {
         "event": "userResponse",
         "id": "{{params.id}}",
-        "name": "John Doe",
-        "email": "john@example.com"
+        "name": "{{faker.person.fullName}}",
+        "email": "{{faker.internet.email}}"
       },
       "reply": true
     },
@@ -255,7 +288,7 @@ Access message parameters using `{{params.key}}`:
         "event": "chatMessage",
         "from": "{{params.username}}",
         "message": "{{params.message}}",
-        "time": "{{now}}"
+        "time": "{{faker.date.soon}}"
       },
       "broadcast": true
     }
@@ -386,8 +419,8 @@ Enable logging in your config to debug issues:
 MIT License - see [LICENSE]() file for details.
 
 ## 🙏 Acknowledgments
-- Inspired by [json-server]()
-- Built with [Socket.IO]()
-- Uses [yargs]() for CLI argument parsing
+- Inspired by [json-server](https://github.com/typicode/json-server)
+- Built with [Socket.IO](https://socket.io/)
+- Data generated with [Faker.js](https://fakerjs.dev/)
 
 Made with ❤️ for WebSocket developers
