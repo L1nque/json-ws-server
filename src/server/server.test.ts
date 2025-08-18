@@ -2,14 +2,14 @@ import fs from "fs";
 import http from "http";
 import { Server as SocketIOServer } from "socket.io";
 
-import { Logger } from "../src/utils";
-import { createServer } from "../src/server";
-import { registerEvents } from "../src/events";
-import { ServerConfig, EventDefinition } from "../src/config";
+import { Logger } from "../utils";
+import { createServer } from "./server";
+import { registerEvents } from "../events";
+import { ServerConfig, EventDefinition } from "../config/config";
 
 
-jest.mock("../src/utils/logger");
-jest.mock("../src/events/handler");
+jest.mock("../utils/logger");
+jest.mock("../events/handler");
 jest.mock("http");
 jest.mock("fs");
 jest.mock("socket.io");

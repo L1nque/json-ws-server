@@ -3,8 +3,8 @@ import http from "http";
 import io, { type Socket } from "socket.io-client";
 import { Server as SocketIOServer } from "socket.io";
 
-import { createServer } from "../src/server";
-import { ServerConfig, EventDefinition } from "../src/config";
+import { createServer } from "./server";
+import { ServerConfig, EventDefinition } from "../config/config";
 
 jest.spyOn(process, "exit").mockImplementation(() => undefined as never);
 jest.mock("fs", () => ({

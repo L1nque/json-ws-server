@@ -4,7 +4,7 @@ import yargs from "yargs";
 import { hideBin } from "yargs/helpers";
 
 import { Logger } from "../utils";
-import { loadConfig } from "../config";
+import { loadConfig } from "../config/config";
 import { createServer } from "../server";
 
 

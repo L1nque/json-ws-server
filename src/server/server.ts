@@ -2,9 +2,9 @@ import fs from "fs";
 import http from "http";
 import { Server as SocketIOServer } from "socket.io";
 
-import { Logger } from "./utils";
-import { registerEvents } from "./events";
-import { ServerConfig, RootConfig } from "./config";
+import { Logger } from "../utils";
+import { registerEvents } from "../events";
+import { ServerConfig, RootConfig } from "../config";
 
 /**
  * Creates and starts a mock WebSocket server using the provided configuration and events.
